@@ -84,22 +84,22 @@ Open your browser and navigate to:
 
 1. Initial State: Dashboard loads empty, waiting for input.
 2. Run Simulation:
-   Enter valid numbers (e.g., 5 Stores, 10 SKUs).
-   Click “Run FreshSync Analysis.”
+   - Enter valid numbers (e.g., 5 Stores, 10 SKUs).
+   - Click “Run FreshSync Analysis.”
 3. Trigger AI Response:
-   Select a Store/SKU.
-   Check “Trigger Local Event” or “Trigger Rainy Weather.”
-   Click “Run FreshSync Analysis” again.
-   Observe how the predictive models update Demand Change and Spoilage Risk charts in real time.
+   - Select a Store/SKU.
+   - Check “Trigger Local Event” or “Trigger Rainy Weather.”
+   - Click “Run FreshSync Analysis” again.
+   - Observe how the predictive models update Demand Change and Spoilage Risk charts in real time.
 
 ---
 
 ### 🛣️ 6. Future Roadmap
 
-🔗 Live Data Integration: Connect to actual POS and inventory APIs.
-⚙️ Persistent Model Deployment: Build MLOps pipeline for continuous retraining on live data.
-📱 Native App Development: Create mobile-friendly dashboards for in-store staff.
-♻️ Sustainability Analytics: Add CO₂ footprint and waste reduction dashboards.
+- 🔗 Live Data Integration: Connect to actual POS and inventory APIs.
+- ⚙️ Persistent Model Deployment: Build MLOps pipeline for continuous retraining on live data.
+- 📱 Native App Development: Create mobile-friendly dashboards for in-store staff.
+- ♻️ Sustainability Analytics: Add CO₂ footprint and waste reduction dashboards.
 
 ---
 
@@ -110,6 +110,6 @@ Developed as part of Walmart Sparkathon 2025, aimed at driving AI-powered sustai
 ### 📫 Contact
 
 Team FreshSync AI
-📍 Saveetha School of Engineering, SIMATS
-👩‍💻 B. Venkata Jayani — [LinkedIn](https://www.linkedin.com/in/b-venkata-jayani-089a202a7/)
-👩‍💻 Srudhakerthi R — [LinkedIn](https://www.linkedin.com/in/srudhakerthi-r-ab0b8129a)
+- 📍 Saveetha School of Engineering, SIMATS
+- **👩‍💻 B. Venkata Jayani** — [LinkedIn](https://www.linkedin.com/in/b-venkata-jayani-089a202a7/)
+- **👩‍💻 Srudhakerthi R** — [LinkedIn](https://www.linkedin.com/in/srudhakerthi-r-ab0b8129a)
