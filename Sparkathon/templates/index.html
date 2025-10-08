@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshSync: Zero-Waste AI Platform</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>FreshSync: Zero-Waste AI Platform</h1>
+        <p>Real-Time Demand Sensing & Dynamic Pricing for Perishables</p>
+    </header>
+
+    <main>
+        <aside class="control-panel">
+            <h2>Simulate Real-Time Data</h2>
+            <div class="input-group">
+                <label for="numStores">Number of Stores (Simulated):</label>
+                <input type="number" id="numStores" value="" placeholder="e.g., 5" min="1" max="100">
+            </div>
+            <div class="input-group">
+                <label for="numSkus">Number of SKUs (Simulated):</label>
+                <input type="number" id="numSkus" value="" placeholder="e.g., 10" min="1" max="100">
+            </div>
+
+            <h3>Manual Event Triggers (Optional)</h3>
+            <div class="input-group">
+                <label for="eventStore">Select Store:</label>
+                <select id="eventStore">
+                    <option value="">Select Store</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="eventSku">Select SKU:</label>
+                <select id="eventSku">
+                    <option value="">Select SKU</option>
+                </select>
+            </div>
+            <div class="input-group checkbox-group">
+                <input type="checkbox" id="triggerLocalEvent">
+                <label for="triggerLocalEvent">Trigger Local Event</label>
+            </div>
+            <div class="input-group checkbox-group">
+                <input type="checkbox" id="triggerRain">
+                <label for="triggerRain">Trigger Rainy Weather</label>
+            </div>
+            <div class="input-group">
+                <label for="socialBuzz">Social Media Buzz (0.0-1.0):</label>
+                <input type="range" id="socialBuzz" min="0" max="1" step="0.05" value="0.5">
+                <span id="socialBuzzValue">0.5</span>
+            </div>
+            <button id="runAnalysisBtn">Run FreshSync Analysis</button>
+        </aside>
+
+        <section class="dashboard-content" id="dashboardContentWrapper" style="display: none;">
+            <div id="analysisMessage" class="message-banner">
+                </div>
+
+            <div class="summary-metrics-card">
+                <h3>Profit Impact Metrics (Today's Forecast)</h3>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Estimated Spoilage Saved:</span>
+                        <span class="metric-value" id="spoilageSaved">₹0.00</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Dynamic Pricing Revenue Boost:</span>
+                        <span class="metric-value" id="revenueBoost">₹0.00</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Total SKUs Optimized:</span>
+                        <span class="metric-value" id="skusOptimized">0</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Avg. Inventory Lifespan Increase:</span>
+                        <span class="metric-value" id="lifespanIncrease">0 days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-area">
+                <div class="chart-card">
+                    <h3>Spoilage Risk Distribution</h3>
+                    <canvas id="spoilageChart"></canvas>
+                    <div class="chart-placeholder">
+                        <p>No spoilage data to display.</p>
+                        <p>Adjust simulation parameters or manual events to generate insights.</p>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Demand Change Overview</h3>
+                    <canvas id="demandChart"></canvas>
+                    <div class="chart-placeholder">
+                        <p>No demand change data to display.</p>
+                        <p>Adjust simulation parameters or manual events to generate insights.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h2>Actionable Insights</h2>
+                <p id="noRecommendationsMessage" style="display: none;">
+                    No critical recommendations at this time. All items appear optimally managed.
+                </p>
+                <table id="recommendationsTable">
+                    <thead>
+                        <tr>
+                            <th>Store-SKU</th>
+                            <th>Current Inventory</th>
+                            <th>Spoilage Risk (%)</th>
+                            <th>Demand Change (%)</th>
+                            <th>Suggested Discount (%)</th>
+                            <th>Action Required</th>
+                            <th>FreshSync Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FreshSync AI Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

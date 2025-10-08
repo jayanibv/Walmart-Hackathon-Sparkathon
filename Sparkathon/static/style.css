@@ -1,0 +1,536 @@
+/* static/style.css */
+
+/* Google Fonts Import (Optional: Use if you want a specific font) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+
+/* --- Base Styles --- */
+body {
+    font-family: 'Roboto', sans-serif; /* Professional font */
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Light gray background for the entire page */
+    color: #343a40; /* Dark gray for general text */
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #004085; /* Darker blue for headings */
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 500; /* Medium weight for headings */
+}
+
+/* --- Header --- */
+header {
+    background-color: #0056b3; /* Primary blue for header */
+    color: #ffffff;
+    padding: 25px 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    font-weight: 700; /* Bold for main title */
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* --- Main Layout --- */
+main {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    padding: 25px;
+    gap: 25px; /* Spacing between sidebar and content */
+    max-width: 1400px; /* Max width for content */
+    margin: 25px auto; /* Center the main content */
+    background-color: #ffffff; /* White background for the main content area */
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* --- Control Panel (Left Sidebar) --- */
+.control-panel {
+    flex: 0 0 300px; /* Fixed width sidebar */
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e0e0e0;
+}
+
+.control-panel h2 {
+    font-size: 1.6em;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.control-panel h3 {
+    font-size: 1.2em;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: #0056b3;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-group input[type="number"],
+.input-group select,
+.input-group input[type="range"] {
+    width: calc(100% - 20px); /* Adjust for padding */
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.input-group input[type="range"] {
+    width: calc(100% - 10px); /* Adjust for text input next to it */
+    -webkit-appearance: none;
+    height: 8px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.input-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+}
+
+.input-group input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+}
+
+.input-group #socialBuzzValue {
+    display: inline-block;
+    margin-left: 10px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+button {
+    background-color: #007bff; /* Primary button blue */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* --- Dashboard Content Area --- */
+.dashboard-content {
+    flex: 1; /* Takes up remaining space */
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Spacing between sections */
+}
+
+/* --- Message Banner --- */
+.message-banner {
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 1.1em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Specific colors for message banner */
+#analysisMessage {
+    background-color: #d4edda; /* Success green background */
+    color: #155724; /* Success green text */
+    border: 1px solid #c3e6cb;
+}
+
+/* Overridden by JS for warnings */
+#analysisMessage.warning { /* Not used directly by JS but good for reference */
+    background-color: #ffe0b2;
+    color: #e65100;
+    border: 1px solid #ffd591;
+}
+#analysisMessage.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- Summary Metrics Card --- */
+.summary-metrics-card {
+    background-color: #eaf6ff; /* Light blue background */
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #cceeff; /* Light blue border */
+    text-align: center; /* Center the heading */
+}
+
+.summary-metrics-card h3 {
+    color: #0056b3; /* Dark blue for heading */
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Responsive grid for metrics */
+    gap: 20px;
+}
+
+.metric-item {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid #e9ecef; /* Subtle border */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.95em;
+    color: #6c757d; /* Muted gray for labels */
+    margin-bottom: 8px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.metric-value {
+    font-size: 2.2em; /* Larger font for values */
+    font-weight: 700; /* Bold */
+    color: #007bff; /* Primary blue color */
+}
+
+/* Specific colors for emphasis on some metrics */
+#spoilageSaved {
+    color: #28a745; /* Green for saved spoilage */
+}
+
+#revenueBoost {
+    color: #ffc107; /* Amber for revenue boost */
+}
+
+#skusOptimized {
+    color: #6f42c1; /* Purple for optimized SKUs */
+}
+
+#lifespanIncrease {
+    color: #17a2b8; /* Teal for lifespan increase */
+}
+
+/* --- Charts Area --- */
+.charts-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px; /* Spacing between charts */
+    justify-content: space-around;
+}
+
+.chart-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    flex: 1;
+    min-width: 450px; /* Ensure charts are not too small */
+    max-width: calc(50% - 12.5px); /* Two columns with gap */
+    height: 400px; /* IMPORTANT: Fixed height for chart containers */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e0e0;
+}
+
+.chart-card h3 {
+    text-align: center;
+    color: #0056b3;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.chart-card canvas {
+    flex-grow: 1;
+    min-height: 0; /* Allows canvas to shrink within flex container */
+}
+
+/* --- Table Container --- */
+.table-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow-x: auto; /* Enable horizontal scrolling for narrow screens */
+    border: 1px solid #e0e0e0;
+}
+
+.table-container h2 {
+    text-align: center;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+#noRecommendationsMessage {
+    text-align: center;
+    padding: 20px;
+    background-color: #f0f8ff; /* Light blue background for no action message */
+    border: 1px dashed #a8d6ff;
+    border-radius: 8px;
+    color: #007bff;
+    font-weight: 500;
+    font-size: 1.1em;
+}
+
+#recommendationsTable {
+    width: 100%;
+    border-collapse: collapse; /* Collapse borders for clean look */
+    margin-top: 20px;
+}
+
+#recommendationsTable th,
+#recommendationsTable td {
+    padding: 12px 15px;
+    border: 1px solid #e9ecef; /* Light border for cells */
+    text-align: left;
+    font-size: 0.95em;
+}
+
+#recommendationsTable thead th {
+    background-color: #0056b3; /* Darker blue for table header */
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky; /* Keep header visible on scroll */
+    top: 0;
+    z-index: 1;
+}
+
+#recommendationsTable tbody tr:nth-child(even) {
+    background-color: #f8f9fa; /* Zebra striping */
+}
+
+#recommendationsTable tbody tr:hover {
+    background-color: #e2f4ff; /* Light blue on hover */
+}
+
+/* Action-specific row styling */
+.action-urgent {
+    background-color: #ffebee !important; /* Light red */
+    border-left: 5px solid #dc3545; /* Red left border */
+}
+.action-urgent td {
+    color: #dc3545; /* Red text */
+    font-weight: 500;
+}
+
+.action-attention {
+    background-color: #fffde7 !important; /* Light yellow */
+    border-left: 5px solid #ffc107; /* Yellow left border */
+}
+.action-attention td {
+    color: #ffc107; /* Yellow text */
+    font-weight: 500;
+}
+
+.action-demand-surge {
+    background-color: #e6ffed !important; /* Light green */
+    border-left: 5px solid #28a745; /* Green left border */
+}
+.action-demand-surge td {
+    color: #28a745; /* Green text */
+    font-weight: 500;
+}
+
+.action-demand-dip {
+    background-color: #e0f7fa !important; /* Light teal */
+    border-left: 5px solid #17a2b8; /* Teal left border */
+}
+.action-demand-dip td {
+    color: #17a2b8; /* Teal text */
+    font-weight: 500;
+}
+
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background-color: #343a40; /* Dark gray footer */
+    color: #e9ecef;
+    font-size: 0.9em;
+    border-top: 1px solid #495057;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 1200px) {
+    main {
+        padding: 20px;
+        margin: 20px auto;
+    }
+    .chart-card {
+        min-width: 400px;
+        max-width: 100%; /* Stack charts vertically */
+    }
+    .charts-area {
+        flex-direction: column;
+        align-items: center; /* Center stacked charts */
+    }
+    .control-panel {
+        flex: 0 0 280px;
+    }
+    .summary-metrics-card {
+        padding: 20px;
+    }
+    .metric-value {
+        font-size: 1.8em;
+    }
+}
+
+@media (max-width: 992px) {
+    main {
+        flex-direction: column; /* Stack sidebar and content */
+        padding: 15px;
+        margin: 15px auto;
+    }
+    .control-panel {
+        flex: none; /* Remove fixed width */
+        width: 100%; /* Take full width */
+        order: 2; /* Place control panel below dashboard content on small screens */
+    }
+    .dashboard-content {
+        order: 1; /* Place dashboard content above control panel */
+    }
+    .charts-area {
+        flex-direction: column; /* Ensure charts stack */
+    }
+    .chart-card {
+        min-width: 90%; /* Adjust min-width for mobile */
+        max-width: 100%;
+        height: 350px; /* Slightly reduce chart height */
+    }
+    .metric-value {
+        font-size: 1.5em; /* Smaller font for metrics on small screens */
+    }
+    .metrics-grid {
+        grid-template-columns: 1fr; /* Single column for metrics */
+    }
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 2em;
+    }
+    header p {
+        font-size: 0.9em;
+    }
+    main {
+        padding: 10px;
+        margin: 10px auto;
+    }
+    .control-panel,
+    .summary-metrics-card,
+    .table-container,
+    .chart-card {
+        padding: 15px;
+        border-radius: 8px;
+    }
+    button {
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+    #recommendationsTable th,
+    #recommendationsTable td {
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+    .metric-value {
+        font-size: 1.2em; /* Even smaller font for values on very small screens */
+    }
+}
+
+/* Add this new class to your existing .message-banner styles */
+#analysisMessage.info {
+    background-color: rgba(23, 162, 184, 0.1); /* Light blue */
+    color: var(--info-color);
+    border-color: rgba(23, 162, 184, 0.3);
+}
+#analysisMessage.success { /* Ensure success is well defined */
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--success-color);
+    border-color: rgba(40, 167, 69, 0.3);
+}
+#analysisMessage.warning { /* Ensure warning is well defined */
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--warning-color);
+    border-color: rgba(255, 193, 7, 0.3);
+}
+#analysisMessage.error { /* Ensure error is well defined */
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--danger-color);
+    border-color: rgba(220, 53, 69, 0.3);
+}
